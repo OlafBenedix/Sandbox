@@ -1,8 +1,9 @@
 import java.time.*;
 import java.time.format.*;
-import java.util.ArrayList;
+import java.util.*;
 import java.util.stream.DoubleStream;
 import java.util.OptionalDouble;
+import java.nio.file.*;
 
 public class CountryStreak {
   static String guessesAsDumbString;
@@ -71,22 +72,26 @@ public class CountryStreak {
   public static void main(String[] args) {
     int state = 0;
 
-    //Test Data for currently developed features
-    GuessHistory testGH = new GuessHistory();
-    testGH.addGuess(new SingleGuess(true, LocalDate.now(), GameMode.NMPZ));
-    testGH.addGuess(new SingleScoredGuess(false, LocalDate.now().minusDays(2), 3421, 567.0));
-    testGH.addGuess(new SingleGuess());
-    testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(1), GameMode.MOVING, 45.3, 60.0));
-    testGH.addGuess(new SingleGuess(false, LocalDate.now().minusDays(3), GameMode.TURBO));
-    testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(7), GameMode.MOVING, 60.0, 60.0));
-    testGH.addGuess(new SingleCountryGuess(true, LocalDate.now().minusDays(4), "RWA"));
-    testGH.printBasicStats();
-    IO.println("---------------");
-    testGH.peekPreview(0, 6);
+    //try reading input from file
+    List<String> lines = null;
+    try{
+      lines = Files.readAllLines(Path.of("DataInput/testdata.txt"));
+    }
+    catch (Exception e) {
+      IO.println(e.getClass());
+    }
+    if (lines != null)
+      for (String line:lines){IO.println("line successfully read from file:" + line);}
+    else
+      IO.println("nothing to process");
+    //use first line to build GuessHistory object
+    if (lines != null && lines.size() > 0 && GuessingUtils.isCompressedGuessString(lines.get(0)))
+      guessesAsDumbString = GuessingUtils.transformCompressedToSimpleString(lines.get(0));
+    IO.println("transformed first line from file: " + guessesAsDumbString);
 
     //placeholder block for Input Data - later to be read from file
     //IO.println("testing: "+ new CountryGuess(true, LocalDate.now(), "USA"));
-    guessesAsDumbString = "10?**10***1?";
+   // guessesAsDumbString = "10?**10***1?";
     String guessesAsCompressedString = "*?10*?*??2*";
     //input may be tested for format compliance by
     if (GuessingUtils.isCompressedGuessString(guessesAsCompressedString))
@@ -135,4 +140,18 @@ public class CountryStreak {
     while (state > 0);
     System.out.println(" --- bye ---");   
   }
+/*
+    //Test Data for currently developed features
+    GuessHistory testGH = new GuessHistory();
+    testGH.addGuess(new SingleGuess(true, LocalDate.now(), GameMode.NMPZ));
+    testGH.addGuess(new SingleScoredGuess(false, LocalDate.now().minusDays(2), 3421, 567.0));
+    testGH.addGuess(new SingleGuess());
+    testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(1), GameMode.MOVING, 45.3, 60.0));
+    testGH.addGuess(new SingleGuess(false, LocalDate.now().minusDays(3), GameMode.TURBO));
+    testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(7), GameMode.MOVING, 60.0, 60.0));
+    testGH.addGuess(new SingleCountryGuess(true, LocalDate.now().minusDays(4), "RWA"));
+    testGH.printBasicStats();
+    IO.println("---------------");
+    testGH.peekPreview(0, 6);
+*/
 }

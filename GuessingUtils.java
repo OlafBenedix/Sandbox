@@ -63,6 +63,41 @@ public class GuessingUtils {
     return simpleString;
   }
 
+  static String transformCompressedToSimpleString(String cs)
+  {
+    StringBuilder sb = new StringBuilder();
+    for(int i=0; i < cs.length(); i++)
+    {
+      char c = cs.charAt(i);
+      if (c == '*' || c == '?')
+        sb.append(c);
+      else if (Character.isDigit(c))
+      {
+        int count = Character.getNumericValue(c);
+        // check for two-digit numbers
+        if (i+1 < cs.length() && Character.isDigit(cs.charAt(i+1)))
+        {
+          count = 10*count + Character.getNumericValue(cs.charAt(i+1));
+          i++;
+          // check for three-digit numbers. this is the highest number of repetitions we deem realistic, since the current world record is ~150
+          if (i+1 < cs.length() && Character.isDigit(cs.charAt(i+1)))
+          {
+            count = 10*count + Character.getNumericValue(cs.charAt(i+1));
+            i++;
+          }
+        }
+        //assert the next character is * and increase the count. Otherwise the format of the compressed string is violated
+        //since this is an internal method, we assume the input has been validated before calling this method - programmer's responsibility
+        assert(i+1 < cs.length() && cs.charAt(i+1) == '*');
+        i++;
+
+        for(int j=0; j < count; j++)
+          sb.append('*');
+      }
+    }
+    return sb.toString();
+  }
+
   static boolean isDumbString(String checkOn)
   {
     return checkOn.matches("[01*?]+");
