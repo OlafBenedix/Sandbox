@@ -18,6 +18,15 @@ public class GuessHistory {
         this.playerName = playerName;
         guesses.add(guess);
     }
+
+    GuessHistory(String playerName, String simpleString) {
+        this.playerName = playerName;
+        for (int i = 0; i < simpleString.length(); i++) {
+            boolean success = ( simpleString.charAt(i) == '*');
+            LocalDate guessDate = LocalDate.now().minusDays(simpleString.length() - 1 - i);
+            guesses.add(new SingleGuess(success, guessDate));
+        }
+    }
     
     //guesses hinzufügen
     public void addGuess(SingleGuess guess) {
@@ -76,6 +85,14 @@ public class GuessHistory {
         return latestDate;
     }
 
+    public String getCurrentGuessesAsSimpleString() {
+        StringBuilder simpleStringBuilder = new StringBuilder();
+        for (SingleGuess guess : guesses) {
+            simpleStringBuilder.append(guess.getSuccess() ? '*' : '?');
+        }
+        return simpleStringBuilder.toString();
+    }
+
     //Auswertungen erfragen
       public void printBasicStats() {
         IO.println("-------- Guess History of --------");
@@ -83,6 +100,20 @@ public class GuessHistory {
         IO.println("guesses made: " + guesses.size());
         IO.println("guesses from: " + getEarliestGuessDate() + " to " + getLatestGuessDate());
         //Name, Anzahl Guesses, Datum frühester + letzter Guess, ggf. Anzahl spezialisierter Guesses (Country, timed...)
+      }
+
+      public void printStreakStats() {
+        if (guesses.isEmpty()) {
+            IO.println("Guess History is empty");
+            return;
+        }
+        String currentGuessesAsSimpleString = getCurrentGuessesAsSimpleString();
+        ArrayList<Integer> seriesOfStreaks = GuessingUtils.getStreaksFromSimpleString(currentGuessesAsSimpleString);
+        IO.println("you had the following streaks:\n"+seriesOfStreaks);
+        IO.println("your longest streak was: %d%n".formatted((int)GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, currentGuessesAsSimpleString)));
+        IO.println("your streak average was: %.2f%n".formatted(GuessingUtils.getGuessingStatsFromSimpleString(StatType.MEAN, currentGuessesAsSimpleString)));
+        IO.println("your median streak was: " + GuessingUtils.getGuessingStatsFromSimpleString(StatType.MEDIAN, currentGuessesAsSimpleString));
+        IO.println("your current streak is at: " + (int)GuessingUtils.getGuessingStatsFromSimpleString(StatType.CURRENT, currentGuessesAsSimpleString));
       }
 
       public void printOneGuessBasic(int index) {
@@ -100,7 +131,6 @@ public class GuessHistory {
         }
         IO.println(guesses.get(index).getDetailedInfo());
       }
-
 
       public void peekPreview(int startIndex, int endIndex) {
         if (startIndex > endIndex)

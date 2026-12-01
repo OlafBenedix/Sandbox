@@ -10,16 +10,7 @@ public class CountryStreak {
   static ArrayList<Double> timeLineSuccessRate = new ArrayList<Double>();
   static ArrayList<Integer> seriesOfStreaks = new ArrayList<Integer>();
 
-  static void browseGuesses()
-  {
-    //placeholder for later
-    //once Class GuessHistory is implemented, more interesting choices can be offered
-    //for now just print the guessStrings
-    IO.println("Your country streak is: " + guessesAsDumbString);
-    //IO.println("In compact form: " + guessesAsCompressedString);
-  }
-
-  static void addGuess()
+  static void addGuess(GuessHistory gh)
   {
     IO.println(" --- add a guess ---\n successful? (1,*,y if yes)");      
     String guessInput = IO.readln();
@@ -27,7 +18,8 @@ public class CountryStreak {
       guessInput.contentEquals("*") || guessInput.contentEquals("1") || guessInput.contentEquals("y"),
       LocalDate.now()
         );
-    guessesAsDumbString += g.getSuccess() ? '*' : '?';
+    //guessesAsDumbString += g.getSuccess() ? '*' : '?';
+    gh.addGuess(g);
 
     DateTimeFormatter formatAtGuessCreation = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     IO.println("Your guess was registered as '"
@@ -58,17 +50,6 @@ public class CountryStreak {
     while (choice != 0);
   }
 
-  static void showStatsStreaks()
-  {
-    //inferSeriesOfStreaks();
-    seriesOfStreaks = GuessingUtils.getStreaksFromSimpleString(guessesAsDumbString);
-    IO.println("you had the following streaks:\n"+seriesOfStreaks);
-    IO.println("your longest streak was: %d%n".formatted((int)GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString)));
-    IO.println("your streak average was: %.2f%n".formatted(GuessingUtils.getGuessingStatsFromSimpleString(StatType.MEAN, guessesAsDumbString)));
-    IO.println("your median streak was: " + GuessingUtils.getGuessingStatsFromSimpleString(StatType.MEDIAN, guessesAsDumbString));
-    IO.println("your current streak is at: " + (int)GuessingUtils.getGuessingStatsFromSimpleString(StatType.CURRENT, guessesAsDumbString));
-  }
-
   public static void main(String[] args) {
     int state = 0;
 
@@ -84,24 +65,14 @@ public class CountryStreak {
       for (String line:lines){IO.println("line successfully read from file:" + line);}
     else
       IO.println("nothing to process");
+
     //use first line to build GuessHistory object
     if (lines != null && lines.size() > 0 && GuessingUtils.isCompressedGuessString(lines.get(0)))
       guessesAsDumbString = GuessingUtils.transformCompressedToSimpleString(lines.get(0));
     IO.println("transformed first line from file: " + guessesAsDumbString);
-
-    //placeholder block for Input Data - later to be read from file
-    //IO.println("testing: "+ new CountryGuess(true, LocalDate.now(), "USA"));
-   // guessesAsDumbString = "10?**10***1?";
-    String guessesAsCompressedString = "*?10*?*??2*";
-    //input may be tested for format compliance by
-    if (GuessingUtils.isCompressedGuessString(guessesAsCompressedString))
-      IO.println("compressed guess string is valid");
-    else
-      IO.println("compressed guess string is invalid");
-    
-    //sanitize Input Data
-    if (GuessingUtils.isDumbString(guessesAsDumbString))
-      guessesAsDumbString = GuessingUtils.standardizeDumbString(guessesAsDumbString);
+    GuessHistory testGH = new GuessHistory("Test Player 1", guessesAsDumbString);
+    testGH.printBasicStats();
+    //testGH.peekPreview(4,6);
 
     //testing for achievement
     Achievement testAchievement = null;
@@ -123,16 +94,18 @@ public class CountryStreak {
       switch (state)
       {
         case 1:
-          browseGuesses();
+          IO.println("Your currently registered guesses: " + testGH.getCurrentGuessesAsSimpleString());
           break;
         case 2:
-          addGuess();
+          //addGuess();
+          addGuess(testGH);
           break;
         case 3:
           showStatsSuccessRates();
           break;
         case 4:
-          showStatsStreaks();
+          //showStatsStreaks();
+          testGH.printStreakStats();
           break;
         default: state = 0;
       }
@@ -154,4 +127,22 @@ public class CountryStreak {
     IO.println("---------------");
     testGH.peekPreview(0, 6);
 */
+
+/* 
+    //placeholder block for Input Data - later to be read from file
+    //IO.println("testing: "+ new CountryGuess(true, LocalDate.now(), "USA"));
+   // guessesAsDumbString = "10?**10***1?";
+    String guessesAsCompressedString = "*?10*?*??2*";
+    //input may be tested for format compliance by
+    if (GuessingUtils.isCompressedGuessString(guessesAsCompressedString))
+      IO.println("compressed guess string is valid");
+    else
+      IO.println("compressed guess string is invalid");
+ */  
+ 
+/*   //sanitize Input Data
+    if (GuessingUtils.isDumbString(guessesAsDumbString))
+      guessesAsDumbString = GuessingUtils.standardizeDumbString(guessesAsDumbString);
+*/
+
 }
