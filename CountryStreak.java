@@ -1,5 +1,4 @@
 import java.time.*;
-import java.time.format.*;
 import java.util.*;
 import java.util.stream.DoubleStream;
 import java.util.OptionalDouble;
@@ -9,7 +8,7 @@ public class CountryStreak {
   static String guessesAsDumbString;
   static ArrayList<Double> timeLineSuccessRate = new ArrayList<Double>();
   static ArrayList<Integer> seriesOfStreaks = new ArrayList<Integer>();
-
+/* 
   static void addGuess(GuessHistory gh)
   {
     IO.println(" --- add a guess ---\n successful? (1,*,y if yes)");      
@@ -28,7 +27,7 @@ public class CountryStreak {
                         + " with Guess ID# " + g.getGuessID()
                         + " in game mode " + g.getGameMode());
   }
-
+*/
   public static void main(String[] args) {
     int state = 0;
 
@@ -76,7 +75,7 @@ public class CountryStreak {
           IO.println("Your currently registered guesses: " + testGH.getCurrentGuessesAsSimpleString());
           break;
         case 2:
-          addGuess(testGH);
+          testGH.addGuessByUserPrompt();
           break;
         case 3:
           testGH.printSuccessRateOverTime();

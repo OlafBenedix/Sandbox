@@ -1,4 +1,5 @@
 import java.time.*;
+import java.time.format.*;
 import java.util.ArrayList;
 
 public class GuessHistory {
@@ -39,7 +40,21 @@ public class GuessHistory {
         //why not guesses.add(new SingleGuess(success, guessDate)); ?
     }
 
-    //later: Constructor with file name to read guesses from
+    public void addGuessByUserPrompt() {
+        IO.println(" --- add a guess ---\n successful? (1,*,y if yes)");      
+        String guessInput = IO.readln();
+        SingleGuess g = new SingleGuess(
+            guessInput.contentEquals("*") || guessInput.contentEquals("1") || guessInput.contentEquals("y"),
+            LocalDate.now()
+            );
+        guesses.add(g);
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        IO.println("Your guess was registered as '"
+                        + g.getSuccess() + "' on "
+                        + g.getGuessDate().format(dtf)
+                        + " with Guess ID# " + g.getGuessID()
+                        + " in game mode " + g.getGameMode());
+    }
 
     public void addGuess(boolean success, LocalDate guessDate, GameMode gameMode) {
         SingleGuess guess = new SingleGuess(success, guessDate, gameMode);
