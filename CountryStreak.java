@@ -8,26 +8,7 @@ public class CountryStreak {
   static String guessesAsDumbString;
   static ArrayList<Double> timeLineSuccessRate = new ArrayList<Double>();
   static ArrayList<Integer> seriesOfStreaks = new ArrayList<Integer>();
-/* 
-  static void addGuess(GuessHistory gh)
-  {
-    IO.println(" --- add a guess ---\n successful? (1,*,y if yes)");      
-    String guessInput = IO.readln();
-    SingleGuess g = new SingleGuess(
-      guessInput.contentEquals("*") || guessInput.contentEquals("1") || guessInput.contentEquals("y"),
-      LocalDate.now()
-        );
-    //guessesAsDumbString += g.getSuccess() ? '*' : '?';
-    gh.addGuess(g);
 
-    DateTimeFormatter formatAtGuessCreation = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-    IO.println("Your guess was registered as '"
-                        + g.getSuccess() + "' on "
-                        + g.getGuessDate().format(formatAtGuessCreation)
-                        + " with Guess ID# " + g.getGuessID()
-                        + " in game mode " + g.getGameMode());
-  }
-*/
   public static void main(String[] args) {
     int state = 0;
 
@@ -54,11 +35,18 @@ public class CountryStreak {
 
     //testing for achievement
     Achievement testAchievement = null;
-    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 4)
-        testAchievement = new Achievement("4-in-a-row", "Test Player 1", 1, LocalDate.now(), "guessed the correct country 4 times in a row");
+    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 10)
+    {
+      try{
+        testAchievement = new Achievement("the GW classic", "Test Player 1", 4, LocalDate.now(), "guessing the correct country 10 times in a row");
+      }
+      catch (IllegalArgumentException e) {
+        IO.println("Achievement could not be registered: " + e.getMessage());
+      }
+    }
     //later, we can now check if the achievement has been unlocked
     if (testAchievement != null)
-        IO.println("Achievement unlocked: " + testAchievement.name() + " for player " + testAchievement.playerName() + " on " + testAchievement.date());
+        IO.println("Achievement unlocked: " + testAchievement.name() + " by " + testAchievement.description() + " for player " + testAchievement.playerName() + " on " + testAchievement.date());
         //in this case, we can deal further with the achievement, e.g. store it somewhere etc...
     else
         IO.println("No achievement unlocked yet.");
@@ -103,18 +91,6 @@ public class CountryStreak {
     IO.println("---------------");
     testGH.peekPreview(0, 6);
 */
-
-/* 
-    //placeholder block for Input Data - later to be read from file
-    //IO.println("testing: "+ new CountryGuess(true, LocalDate.now(), "USA"));
-   // guessesAsDumbString = "10?**10***1?";
-    String guessesAsCompressedString = "*?10*?*??2*";
-    //input may be tested for format compliance by
-    if (GuessingUtils.isCompressedGuessString(guessesAsCompressedString))
-      IO.println("compressed guess string is valid");
-    else
-      IO.println("compressed guess string is invalid");
- */  
  
 /*   //sanitize Input Data
     if (GuessingUtils.isDumbString(guessesAsDumbString))
