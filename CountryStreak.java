@@ -29,27 +29,6 @@ public class CountryStreak {
                         + " in game mode " + g.getGameMode());
   }
 
-  static void showStatsSuccessRates()
-  {
-    IO.print("Your overall success rate is: %.2f%% over %d guesses.%n%n"
-            .formatted(
-                       100*GuessingUtils.successRateOfSimpleString(guessesAsDumbString)
-                      ,guessesAsDumbString.length()));
-    int choice = 0;
-
-    do {
-      IO.println("show partial success rate for series of how many guesses? (0 to exit)");
-      choice = Integer.parseInt(IO.readln().trim());//orElse(0)
-      if (choice > 0) {
-        //inferPartialSuccessRates(choice);
-        timeLineSuccessRate = GuessingUtils.getPartialSuccessRatesFromSimpleString(choice, guessesAsDumbString);
-        IO.println("in chunks of " + choice + " guesses, your success rate developed as follows:");
-        IO.println(timeLineSuccessRate.stream().map("%.2f"::formatted).toList());
-      }
-    }
-    while (choice != 0);
-  }
-
   public static void main(String[] args) {
     int state = 0;
 
@@ -97,14 +76,12 @@ public class CountryStreak {
           IO.println("Your currently registered guesses: " + testGH.getCurrentGuessesAsSimpleString());
           break;
         case 2:
-          //addGuess();
           addGuess(testGH);
           break;
         case 3:
-          showStatsSuccessRates();
+          testGH.printSuccessRateOverTime();
           break;
         case 4:
-          //showStatsStreaks();
           testGH.printStreakStats();
           break;
         default: state = 0;
