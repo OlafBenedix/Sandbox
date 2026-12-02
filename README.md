@@ -9,4 +9,7 @@ practising basic Java programming
 Java object oriented programming course
 - starting 16.11.2026
 
+Java "advanced concepts" course
+- starting 30.11.2026
+
 version 0.1 (23.11.2026): basic functioning class hierarchy
