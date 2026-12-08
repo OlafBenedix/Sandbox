@@ -12,17 +12,22 @@ public class CountryStreak {
   public static void main(String[] args) {
     int state = 0;
 
-    //testing Location record
-    Location testLoc = new Location(45.123, -93.456, "USA", "NA");
-    IO.println("test location: " + testLoc);
+    // testing newly developed Game Class
+    Game<SingleGuess> testGame = new Game<>("Test Player 1", GameMode.NO_MOVE, 3);
+    IO.println(testGame.getShortGameInfo());
+    testGame.registerGuess(new SingleGuess(true, LocalDate.now(), GameMode.NO_MOVE));
+    IO.println(testGame.getShortGameInfo());
+    //testGame.registerGuess(new SingleGuess(false, LocalDate.now(), GameMode.MOVING));
+    //will throw exception because of wrong game mode
+    testGame.registerGuess(new SingleGuess(false, LocalDate.now(), GameMode.NO_MOVE));
+    IO.println(testGame.getShortGameInfo());
+    testGame.registerGuess(new SingleGuess(true, LocalDate.now(), GameMode.NO_MOVE));
+    IO.println(testGame.getShortGameInfo());
+    if (! testGame.isFinished())
+        testGame.registerGuess(new SingleGuess(false, LocalDate.now(), GameMode.NO_MOVE));
+    IO.println(testGame.getShortGameInfo());
 
-    //testing the currently developed CountryData class
-    CountryData testCD = new CountryData();
-    testCD.loadDataFromFile("DataInput/ggcountries.txt");
-    IO.println("loaded country data from file, first 10 entries:");
-    testCD.printMapping(5);
-
-    //try reading input from file
+    //read input from file
     List<String> lines = null;
     try{
       lines = Files.readAllLines(Path.of("DataInput/testdata.txt"));
@@ -30,10 +35,11 @@ public class CountryStreak {
     catch (Exception e) {
       IO.println(e.getClass());
     }
-    if (lines != null)
+   /* if (lines != null)
       for (String line:lines){IO.println("line successfully read from file:" + line);}
     else
       IO.println("nothing to process");
+    */
 
     //use first line to build GuessHistory object
     if (lines != null && lines.size() > 0 && GuessingUtils.isCompressedGuessString(lines.get(0)))
@@ -43,25 +49,6 @@ public class CountryStreak {
     testGH.printBasicStats();
     //testGH.peekPreview(4,6);
 
-    //testing for achievement
-    Achievement testAchievement = null;
-    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 10)
-    {
-      try{
-        testAchievement = new Achievement("the GW classic", "Test Player 1", 4, LocalDate.now(), "guessing the correct country 10 times in a row");
-      }
-      catch (IllegalArgumentException e) {
-        IO.println("Achievement could not be registered: " + e.getMessage());
-      }
-    }
-    //later, we can now check if the achievement has been unlocked
-    if (testAchievement != null)
-        IO.println("Achievement unlocked: " + testAchievement.name() + " by " + testAchievement.description() + " for player " + testAchievement.playerName() + " on " + testAchievement.date());
-        //in this case, we can deal further with the achievement, e.g. store it somewhere etc...
-    else
-        IO.println("No achievement unlocked yet.");
-    //end of achievement testing
-    
     //Main Menu
     do
     {
@@ -106,5 +93,36 @@ public class CountryStreak {
     if (GuessingUtils.isDumbString(guessesAsDumbString))
       guessesAsDumbString = GuessingUtils.standardizeDumbString(guessesAsDumbString);
 */
-
+/*
+    //testing Location record
+    Location testLoc = new Location(45.123, -93.456, "USA", "NA");
+    IO.println("test location: " + testLoc);
+*/
+/*
+    //testing the currently developed CountryData class
+    CountryData testCD = new CountryData();
+    testCD.loadDataFromFile("DataInput/ggcountries.txt");
+    IO.println("loaded country data from file, first 10 entries:");
+    testCD.printMapping(5);
+*/
+/*
+    //testing for achievement
+    Achievement testAchievement = null;
+    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 10)
+    {
+      try{
+        testAchievement = new Achievement("the GW classic", "Test Player 1", 4, LocalDate.now(), "guessing the correct country 10 times in a row");
+      }
+      catch (IllegalArgumentException e) {
+        IO.println("Achievement could not be registered: " + e.getMessage());
+      }
+    }
+    //later, we can now check if the achievement has been unlocked
+    if (testAchievement != null)
+        IO.println("Achievement unlocked: " + testAchievement.name() + " by " + testAchievement.description() + " for player " + testAchievement.playerName() + " on " + testAchievement.date());
+        //in this case, we can deal further with the achievement, e.g. store it somewhere etc...
+    else
+        IO.println("No achievement unlocked yet.");
+    //end of achievement testing
+*/
 }
