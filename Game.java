@@ -38,7 +38,23 @@ public class Game<T extends SingleGuess> {
         return "Game in " + gameMode + " mode, with " + playerNames.size() + " player(s). In " + (finished ? "" : "UN") + "finished state, " + guesses.size() + " guesses made " + (maxGuesses < Integer.MAX_VALUE ? "out of " + maxGuesses : "");
     }
 
+    public String getAllGuessesDetailedInfo() {
+        StringBuilder sb = new StringBuilder();
+        for (T guess : guesses) {
+            sb.append(guess.getDetailedInfo()).append("\n");
+        }
+        return sb.toString();
+    }
+
     public boolean isFinished() {
         return finished;
+    }
+
+    //typed return variable
+    public T getLastGuess() {
+        if (guesses.size() > 0)
+            return guesses.get(guesses.size() - 1);
+        else
+            return null;
     }
 }

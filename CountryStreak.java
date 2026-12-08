@@ -15,17 +15,22 @@ public class CountryStreak {
     // testing newly developed Game Class
     Game<SingleGuess> testGame = new Game<>("Test Player 1", GameMode.NO_MOVE, 3);
     IO.println(testGame.getShortGameInfo());
+    testGame.registerGuess(new SingleScoredGuess(true, LocalDate.now(), GameMode.NO_MOVE, 1234., 600.));
+    IO.println(testGame.getShortGameInfo());
     testGame.registerGuess(new SingleGuess(true, LocalDate.now(), GameMode.NO_MOVE));
     IO.println(testGame.getShortGameInfo());
     //testGame.registerGuess(new SingleGuess(false, LocalDate.now(), GameMode.MOVING));
     //will throw exception because of wrong game mode
-    testGame.registerGuess(new SingleGuess(false, LocalDate.now(), GameMode.NO_MOVE));
-    IO.println(testGame.getShortGameInfo());
-    testGame.registerGuess(new SingleGuess(true, LocalDate.now(), GameMode.NO_MOVE));
+    testGame.registerGuess(new SingleTimedGuess(false, LocalDate.now(), GameMode.NO_MOVE, 45.3, 60.0));
     IO.println(testGame.getShortGameInfo());
     if (! testGame.isFinished())
-        testGame.registerGuess(new SingleGuess(false, LocalDate.now(), GameMode.NO_MOVE));
+        testGame.registerGuess(new SingleTimedGuess(false, LocalDate.now(), GameMode.NO_MOVE, 45.3, 60.0));
     IO.println(testGame.getShortGameInfo());
+    IO.println(testGame.getAllGuessesDetailedInfo());
+    //typed retrieval of guess is possible
+    SingleGuess l1 = testGame.getLastGuess();
+    IO.println("\nlast guess as SingleGuess: " + l1);
+    IO.println(l1.getDetailedInfo());
 
     //read input from file
     List<String> lines = null;
