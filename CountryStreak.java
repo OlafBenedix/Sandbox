@@ -12,6 +12,16 @@ public class CountryStreak {
   public static void main(String[] args) {
     int state = 0;
 
+    //testing Location record
+    Location testLoc = new Location(45.123, -93.456, "USA", "NA");
+    IO.println("test location: " + testLoc);
+
+    //testing the currently developed CountryData class
+    CountryData testCD = new CountryData();
+    testCD.loadDataFromFile("DataInput/ggcountries.txt");
+    IO.println("loaded country data from file, first 10 entries:");
+    testCD.printMapping(5);
+
     //try reading input from file
     List<String> lines = null;
     try{

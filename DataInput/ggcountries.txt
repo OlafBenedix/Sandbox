@@ -1,0 +1,16 @@
+AD; AND; Andorra
+AE; ARE; Vereinigte Arabische Emirate
+AF; AFG; Afghanistan
+AG; ATG; Antigua und Barbuda
+AI; AIA; Anguilla
+AL; ALB; Albanien
+AM; ARM; Armenien
+AO; AGO; Angola
+AQ; ATA; Antarktis
+AR; ARG; Argentinien
+AT; AUT; Österreich
+AU; AUS; Australien
+AW; ABW; Aruba
+AX; ALA; Alandinseln
+AZ; AZE; Aserbaidschan
+BA; BIH; Bosnien und Herzegowina
