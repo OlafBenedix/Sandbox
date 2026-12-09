@@ -1,6 +1,6 @@
 import java.time.*;
 
-public class SingleGuess {
+public abstract class SingleGuess implements Accuracy {
     private static int maxID = 0;
     private int guessID;
     private boolean success;

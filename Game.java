@@ -33,6 +33,11 @@ public class Game<T extends SingleGuess> {
             throw new IllegalArgumentException("Cannot insert new guess, maximum number of guesses reached.");
     }
 
+    //direct getters
+    public ArrayList<T> getGuesses() {
+        return guesses;
+    }
+
     //get info
     public String getShortGameInfo() {
         return "Game in " + gameMode + " mode, with " + playerNames.size() + " player(s). In " + (finished ? "" : "UN") + "finished state, " + guesses.size() + " guesses made " + (maxGuesses < Integer.MAX_VALUE ? "out of " + maxGuesses : "");

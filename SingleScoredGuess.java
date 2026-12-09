@@ -1,9 +1,10 @@
 import java.time.*;
 //import java.util.OptionalDouble;
 
-class SingleScoredGuess extends SingleGuess implements Scored {
+class SingleScoredGuess extends SingleGuess implements Scored, Accuracy {
     public final static double MINIMUM_SCORE = 0.0;
     public final static double MAXIMUM_SCORE = 5000.0;
+    public final static double ACCURACY_RATIO = 0.9; // 90% of the score is considered "accurate", as used in World Champs
     public final double CUTOFF_5K = 0.5; // 500 meters magic number; will be refactored later when grading curves are implemented
     private double score;
     private double distanceKm;
@@ -42,6 +43,7 @@ class SingleScoredGuess extends SingleGuess implements Scored {
         return new SingleScoredGuess(success, guessDate, GameMode.UNKNOWN, Double.NaN, distanceKm);
     }
 
+    // interface
     @Override
     public double getExactScore() {
         //todo: display/log warning if score is null (when warning system has been implemented)
@@ -75,6 +77,11 @@ class SingleScoredGuess extends SingleGuess implements Scored {
     public double getEstimatedDistanceFromScore() {
         // Placeholder implementation - replace with actual estimation logic
         return 0.0;
+    }
+
+    @Override
+    public boolean isAccurate() {
+        return getExactScore() >= ACCURACY_RATIO * MAXIMUM_SCORE;
     }
 
     public String getDetailedInfo() {

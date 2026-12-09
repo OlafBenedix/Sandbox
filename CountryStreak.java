@@ -13,24 +13,57 @@ public class CountryStreak {
     int state = 0;
 
     // testing newly developed Game Class
-    Game<SingleGuess> testGame = new Game<>("Test Player 1", GameMode.NO_MOVE, 3);
+    Game<SingleGuess> testGame = new Game<>("Test Player 1", GameMode.NO_MOVE, 5);
     IO.println(testGame.getShortGameInfo());
-    testGame.registerGuess(new SingleScoredGuess(true, LocalDate.now(), GameMode.NO_MOVE, 1234., 600.));
+    testGame.registerGuess(new SingleCountryGuess(true, LocalDate.now(), GameMode.NO_MOVE, "ARG"));
     IO.println(testGame.getShortGameInfo());
-    testGame.registerGuess(new SingleGuess(true, LocalDate.now(), GameMode.NO_MOVE));
+    //testGame.registerGuess(new SingleCountryGuess(true, LocalDate.now(), GameMode.NO_MOVE, "ALB"));
+    testGame.registerGuess(new SingleTimedGuess(true, LocalDate.now(), GameMode.NO_MOVE, 45.,60.));
+    testGame.registerGuess(new SingleTimedGuess(true, LocalDate.now(), GameMode.NO_MOVE, 60.,60.));
     IO.println(testGame.getShortGameInfo());
     //testGame.registerGuess(new SingleGuess(false, LocalDate.now(), GameMode.MOVING));
     //will throw exception because of wrong game mode
-    testGame.registerGuess(new SingleTimedGuess(false, LocalDate.now(), GameMode.NO_MOVE, 45.3, 60.0));
+    //testGame.registerGuess(new SingleCountryGuess(false, LocalDate.now(), GameMode.NO_MOVE, "AUS"));
+    testGame.registerGuess(new SingleScoredGuess(false, LocalDate.now(), GameMode.NO_MOVE, 4800, 45.6));
     IO.println(testGame.getShortGameInfo());
     if (! testGame.isFinished())
-        testGame.registerGuess(new SingleTimedGuess(false, LocalDate.now(), GameMode.NO_MOVE, 45.3, 60.0));
+        //testGame.registerGuess(new SingleCountryGuess(false, LocalDate.now(), GameMode.NO_MOVE, "AUT"));
+        testGame.registerGuess(new SingleScoredGuess(false, LocalDate.now(), GameMode.NO_MOVE, 2800, 354.8));
     IO.println(testGame.getShortGameInfo());
     IO.println(testGame.getAllGuessesDetailedInfo());
     //typed retrieval of guess is possible
     SingleGuess l1 = testGame.getLastGuess();
     IO.println("\nlast guess as SingleGuess: " + l1);
     IO.println(l1.getDetailedInfo());
+
+    //trying out streams and lambda stuff
+    var tv1 = testGame
+              .getGuesses()
+              .stream()
+              .count();
+    IO.println("count of guesses in testGame: " + tv1);
+
+    var tv2 = testGame
+              .getGuesses()
+              .stream()
+              .filter(g -> g.isAccurate())
+              .count();
+    IO.println("count of accurate guesses in testGame: " + tv2);
+
+      var tv3 = testGame
+              .getGuesses()
+              .stream()
+              .filter(g -> g.isAccurate())
+              .toList();
+    IO.println("accurate guesses: " + tv3);
+
+      var tv4 = testGame
+              .getGuesses()
+              .stream()
+              .filter(g -> g.isAccurate())
+              .map(g -> g.getSuccess())
+              .toList();
+    IO.println("accurate guesses, also successful?: " + tv4);
 
     //read input from file
     List<String> lines = null;

@@ -2,7 +2,6 @@ AD; AND; Andorra
 AE; ARE; Vereinigte Arabische Emirate
 AF; AFG; Afghanistan
 AG; ATG; Antigua und Barbuda
-AI; AIA; Anguilla
 AL; ALB; Albanien
 AM; ARM; Armenien
 AO; AGO; Angola
@@ -11,6 +10,28 @@ AR; ARG; Argentinien
 AT; AUT; Österreich
 AU; AUS; Australien
 AW; ABW; Aruba
-AX; ALA; Alandinseln
 AZ; AZE; Aserbaidschan
 BA; BIH; Bosnien und Herzegowina
+BB; BRB; Barbados
+BD; BGD; Bangladesch
+BE; BEL; Belgien
+BF; BFA; Burkina Faso
+BG; BGR ;Bulgarien
+BH; BHR; Bahrain
+BI; BDI; Burundi
+BJ; BEN; Benin
+BN; BRN; Brunei Darussalam
+BO; BOL; Bolivien
+BR; BRA; Brasilien
+BS; BHS; Bahamas
+BT; BTN; Bhutan
+BW; BWA; Botsuana
+BY; BLR; Belarus
+BZ; BLZ; Belize
+CA; CAN; Kanada
+CD; COD; Demokratische Republik Kongo
+CF; CAF; Zentralafrikanische Republik
+CG; COG; Republik Kongo
+CH; CHE; Schweiz
+CI; CIV; Elfenbeinküste
+CK; COK; Cookinseln
