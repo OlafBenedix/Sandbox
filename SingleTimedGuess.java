@@ -1,6 +1,6 @@
 import java.time.*;
 
-public class SingleTimedGuess extends SingleGuess implements Timed {
+public class SingleTimedGuess extends SingleGuess implements Timed, Accuracy {
     private double guessTime;
     private double allottedTime;
 
@@ -30,6 +30,11 @@ public class SingleTimedGuess extends SingleGuess implements Timed {
         return guessTime >= allottedTime;
     }
 
+    //interface
+    @Override
+    public boolean isAccurate() {
+        return getSuccess() && ! didGuessTimeRunOut();
+    }
 
     public String getDetailedInfo() {
         return getGuessID()

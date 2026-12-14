@@ -1,7 +1,7 @@
 import java.util.regex.*;
 import java.time.*;
 
-public class SingleCountryGuess extends SingleGuess {
+public class SingleCountryGuess extends SingleGuess implements Accuracy {
     private String country;
 
     public void setCountry(String country){
@@ -26,6 +26,17 @@ public class SingleCountryGuess extends SingleGuess {
     public SingleCountryGuess(boolean success, LocalDate guessDate, String country) {
         super(success, guessDate);
         setCountry(country);
+    }
+
+    public SingleCountryGuess(boolean success, LocalDate guessDate, GameMode gameMode, String country) {
+        super(success, guessDate, gameMode);
+        setCountry(country);
+    }
+
+    //interface
+    @Override
+    public boolean isAccurate() {
+        return getSuccess();
     }
 
     public String getDetailedInfo() {
