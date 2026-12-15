@@ -11,7 +11,7 @@ Java object oriented programming course
 
 Java "advanced concepts" course
 - starting 30.11.2026
-+ functional interfaces, lambda expressions
++ generics, functional interfaces, lambda expressions
 + files, streams
 + multithreading
 

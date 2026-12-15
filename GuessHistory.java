@@ -25,7 +25,7 @@ public class GuessHistory {
         for (int i = 0; i < simpleString.length(); i++) {
             boolean success = ( simpleString.charAt(i) == '*');
             LocalDate guessDate = LocalDate.now().minusDays(simpleString.length() - 1 - i);
-            guesses.add(new SingleGuess(success, guessDate));
+            guesses.add(new SingleCountryGuess(success, guessDate));
         }
     }
     
@@ -35,15 +35,13 @@ public class GuessHistory {
     }
 
     public void addGuess(boolean success, LocalDate guessDate) {
-        SingleGuess guess = new SingleGuess(success, guessDate);
-        guesses.add(guess);
-        //why not guesses.add(new SingleGuess(success, guessDate)); ?
+        guesses.add(new SingleCountryGuess(success, guessDate));
     }
 
     public void addGuessByUserPrompt() {
         IO.println(" --- add a guess ---\n successful? (1,*,y if yes)");      
         String guessInput = IO.readln();
-        SingleGuess g = new SingleGuess(
+        SingleCountryGuess g = new SingleCountryGuess(
             guessInput.contentEquals("*") || guessInput.contentEquals("1") || guessInput.contentEquals("y"),
             LocalDate.now()
             );
@@ -57,9 +55,7 @@ public class GuessHistory {
     }
 
     public void addGuess(boolean success, LocalDate guessDate, GameMode gameMode) {
-        SingleGuess guess = new SingleGuess(success, guessDate, gameMode);
-        guesses.add(guess);
-        //why not guesses.add(new SingleGuess(success, guessDate, gameMode)); ?
+        guesses.add(new SingleCountryGuess(success, guessDate, gameMode));
     }
 
     //Hilfsmethoden (intern?)

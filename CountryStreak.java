@@ -12,6 +12,35 @@ public class CountryStreak {
   public static void main(String[] args) {
     int state = 0;
 
+    //Main Menu
+    do
+    {
+      IO.println("1 - simple file operations, 2 - test game class, 3 - parallel processing, 4 - misc. small tests, else - end");
+      state = Integer.parseInt(IO.readln().trim());//5 - end; orElse: repeat menu
+      switch (state)
+      {
+        case 1:
+          simpleFileOperations();
+          break;
+        case 2:
+          testGameClass();
+          break;
+        case 3:
+          System.out.println(" --- parallel processing ---\n(placeholder, not implemented yet)");
+          break;
+        case 4:
+          testMiscellaneous();
+          break;
+        default: state = 0;
+      }
+    }
+    while (state > 0);
+    System.out.println(" --- bye ---");
+       
+  }
+
+  public static void testGameClass()
+  {
     // testing newly developed Game Class
     Game<SingleGuess> testGame = new Game<>("Test Player 1", GameMode.NO_MOVE, 5);
     IO.println(testGame.getShortGameInfo());
@@ -50,20 +79,25 @@ public class CountryStreak {
               .count();
     IO.println("count of accurate guesses in testGame: " + tv2);
 
-      var tv3 = testGame
+    var tv3 = testGame
               .getGuesses()
               .stream()
               .filter(g -> g.isAccurate())
               .toList();
     IO.println("accurate guesses: " + tv3);
 
-      var tv4 = testGame
+    var tv4 = testGame
               .getGuesses()
               .stream()
               .filter(g -> g.isAccurate())
               .map(g -> g.getSuccess())
               .toList();
     IO.println("accurate guesses, also successful?: " + tv4);
+  }
+
+  public static void simpleFileOperations()
+  {
+    int state = 0;
 
     //read input from file
     List<String> lines = null;
@@ -83,6 +117,7 @@ public class CountryStreak {
     if (lines != null && lines.size() > 0 && GuessingUtils.isCompressedGuessString(lines.get(0)))
       guessesAsDumbString = GuessingUtils.transformCompressedToSimpleString(lines.get(0));
     IO.println("transformed first line from file: " + guessesAsDumbString);
+
     GuessHistory testGH = new GuessHistory("Test Player 1", guessesAsDumbString);
     testGH.printBasicStats();
     //testGH.peekPreview(4,6);
@@ -110,8 +145,13 @@ public class CountryStreak {
       }
     }
     while (state > 0);
-    System.out.println(" --- bye ---");   
+    System.out.println(" --- bye ---");
   }
+
+  public static void testMiscellaneous()
+  {
+    
+
 /*
     //Test Data for currently developed features
     GuessHistory testGH = new GuessHistory();
@@ -163,4 +203,6 @@ public class CountryStreak {
         IO.println("No achievement unlocked yet.");
     //end of achievement testing
 */
+  }
+
 }
