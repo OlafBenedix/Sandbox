@@ -15,7 +15,7 @@ public class CountryStreak {
     //Main Menu
     do
     {
-      IO.println("1 - simple file operations, 2 - test game class, 3 - parallel processing, 4 - misc. small tests, else - end");
+      IO.println("1 - simple file operations, 2 - extended format and stats, 3 - test game class, 4 - parallel processing, 5 - misc. small tests, else - end");
       state = Integer.parseInt(IO.readln().trim());//5 - end; orElse: repeat menu
       switch (state)
       {
@@ -23,12 +23,15 @@ public class CountryStreak {
           simpleFileOperations();
           break;
         case 2:
-          testGameClass();
+          extendedFormatAndStats();
           break;
         case 3:
-          System.out.println(" --- parallel processing ---\n(placeholder, not implemented yet)");
+          testGameClass();
           break;
         case 4:
+          System.out.println(" --- parallel processing ---\n(placeholder, not implemented yet)");
+          break;
+        case 5:
           testMiscellaneous();
           break;
         default: state = 0;
@@ -37,6 +40,41 @@ public class CountryStreak {
     while (state > 0);
     System.out.println(" --- bye ---");
        
+  }
+
+  public static void extendedFormatAndStats()
+  {//reading guesses incl. date; evaluate stats in parallel
+
+    //Zeilen einlesen
+    List<String> lines = null;
+    try{
+      lines = Files.readAllLines(Path.of("DataInput/date_success.txt"));
+    }
+    catch (Exception e) {
+      IO.println(e.getClass());
+    }
+    if (lines == null) {
+      IO.println("nothing to process");
+      return;
+    }
+
+    //GuessHistory leer anlegen
+    GuessHistory testGH = new GuessHistory("Test Player 2");
+
+    //für jede Zeile
+    for (String line:lines){
+      // split(":").trim()
+      // wenn teil[0] ein Datum ist und teil[1] isCompressedGuessString
+        // transformCompressedToSimpleString
+        //add SingleCountryGuess mit diesem Datum für jedes Zeichen im SimpleString
+      //ansonsten verwirf Zeile
+
+    }
+    //Testausgabe GH
+    testGH.printBasicStats();
+
+    //parallele Berechnung der Stats der GH
+
   }
 
   public static void testGameClass()
