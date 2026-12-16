@@ -58,4 +58,4 @@ ER; ERI; Eritrea
 ES; ESP; Spanien
 ET; ETH; Äthiopien
 FI; FIN; Finnland
-FJ; FJI, Fidschi
+FJ; FJI; Fidschi

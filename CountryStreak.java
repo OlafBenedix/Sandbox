@@ -189,46 +189,43 @@ public class CountryStreak {
 
   public static void testMiscellaneous()
   {
-    
-
-/*
-    //Test Data for currently developed features
+    //Test Data for development of GuessHistory class
     GuessHistory testGH = new GuessHistory();
-    testGH.addGuess(new SingleGuess(true, LocalDate.now(), GameMode.NMPZ));
+    testGH.addGuess(new SingleCountryGuess(true, LocalDate.now(), GameMode.NMPZ));
     testGH.addGuess(new SingleScoredGuess(false, LocalDate.now().minusDays(2), 3421, 567.0));
-    testGH.addGuess(new SingleGuess());
+    testGH.addGuess(new SingleCountryGuess());
     testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(1), GameMode.MOVING, 45.3, 60.0));
-    testGH.addGuess(new SingleGuess(false, LocalDate.now().minusDays(3), GameMode.TURBO));
+    testGH.addGuess(new SingleCountryGuess(false, LocalDate.now().minusDays(3), GameMode.TURBO));
     testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(7), GameMode.MOVING, 60.0, 60.0));
     testGH.addGuess(new SingleCountryGuess(true, LocalDate.now().minusDays(4), "RWA"));
     testGH.printBasicStats();
     IO.println("---------------");
-    testGH.peekPreview(0, 6);
-*/
+    testGH.peekPreview(0, 2);
+    //end of GuessHistory testing
  
-/*   //sanitize Input Data
+   //sanitize Input Data
+    guessesAsDumbString = "10?*10***1?";
     if (GuessingUtils.isDumbString(guessesAsDumbString))
       guessesAsDumbString = GuessingUtils.standardizeDumbString(guessesAsDumbString);
-*/
-/*
+
     //testing Location record
     Location testLoc = new Location(45.123, -93.456, "USA", "NA");
     IO.println("test location: " + testLoc);
-*/
-/*
-    //testing the currently developed CountryData class
+    //end of Location testing
+
+    //testing during development of CountryData class
     CountryData testCD = new CountryData();
     testCD.loadDataFromFile("DataInput/ggcountries.txt");
     IO.println("loaded country data from file, first 10 entries:");
     testCD.printMapping(5);
-*/
-/*
-    //testing for achievement
+    //end of CountryData testing
+
+    //testing during development of Achievement record
     Achievement testAchievement = null;
-    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 10)
+    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 4)
     {
       try{
-        testAchievement = new Achievement("the GW classic", "Test Player 1", 4, LocalDate.now(), "guessing the correct country 10 times in a row");
+        testAchievement = new Achievement("the GW classic", "Test Player 1", 4, LocalDate.now(), "guessing the correct country 4 times in a row");
       }
       catch (IllegalArgumentException e) {
         IO.println("Achievement could not be registered: " + e.getMessage());
@@ -240,8 +237,7 @@ public class CountryStreak {
         //in this case, we can deal further with the achievement, e.g. store it somewhere etc...
     else
         IO.println("No achievement unlocked yet.");
-    //end of achievement testing
-*/
+    //end of Achievement testing
   }
 
 }
