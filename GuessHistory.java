@@ -75,7 +75,7 @@ public class GuessHistory {
     }
 
     private LocalDate getEarliestGuessDate() {
-      //treatment of empty list of guesses? return null or throw exception?
+        if (guesses.isEmpty()) return null;
         LocalDate earliestDate = guesses.get(0).getGuessDate();
         for (SingleGuess guess : guesses) {
             if (guess.getGuessDate().isBefore(earliestDate)) {
@@ -86,7 +86,7 @@ public class GuessHistory {
     }
 
     private LocalDate getLatestGuessDate() {
-      //treatment of empty list of guesses? return null or throw exception?
+        if (guesses.isEmpty()) return null;
         LocalDate latestDate = guesses.get(0).getGuessDate();
         for (SingleGuess guess : guesses) {
             if (guess.getGuessDate().isAfter(latestDate)) {
@@ -109,8 +109,9 @@ public class GuessHistory {
       IO.println("-------- Guess History of --------");
       IO.println("Player Name: " + playerName);
       IO.println("guesses made: " + guesses.size());
-      IO.println("guesses from: " + getEarliestGuessDate() + " to " + getLatestGuessDate());
-      //Name, Anzahl Guesses, Datum frühester + letzter Guess, ggf. Anzahl spezialisierter Guesses (Country, timed...)
+      if (getEarliestGuessDate() != null && getLatestGuessDate() != null)
+        IO.println("guesses from: " + getEarliestGuessDate() + " to " + getLatestGuessDate());
+      //ggf. Anzahl spezialisierter Guesses (Country, timed...)
     }
 
     public void printStreakStats() {

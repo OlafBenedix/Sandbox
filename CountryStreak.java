@@ -1,4 +1,5 @@
 import java.time.*;
+import java.time.format.*;
 import java.util.*;
 import java.util.stream.DoubleStream;
 import java.util.OptionalDouble;
@@ -45,7 +46,7 @@ public class CountryStreak {
   public static void extendedFormatAndStats()
   {//reading guesses incl. date; evaluate stats in parallel
 
-    //Zeilen einlesen
+    //read file
     List<String> lines = null;
     try{
       lines = Files.readAllLines(Path.of("DataInput/date_success.txt"));
@@ -58,19 +59,19 @@ public class CountryStreak {
       return;
     }
 
-    //GuessHistory leer anlegen
+    //build GuessHistory
     GuessHistory testGH = new GuessHistory("Test Player 2");
-
-    //für jede Zeile
-    for (String line:lines){
-      // split(":").trim()
-      // wenn teil[0] ein Datum ist und teil[1] isCompressedGuessString
-        // transformCompressedToSimpleString
-        //add SingleCountryGuess mit diesem Datum für jedes Zeichen im SimpleString
-      //ansonsten verwirf Zeile
-
+    for (String line:lines) {
+      String[] parts = line.split(":");
+      assert parts.length == 2 : "Line must have 2 parts separated by colon";
+      
+      LocalDate guessDate = LocalDate.parse((parts[0]).trim(), DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+      if (guessDate != null && GuessingUtils.isCompressedGuessString((parts[1]).trim()) ) {
+        String jitGuesses = GuessingUtils.transformCompressedToSimpleString((parts[1]).trim());
+        for (int i = 0; i < jitGuesses.length(); i++)
+            testGH.addGuess(jitGuesses.charAt(i) == '*', guessDate);
+      }
     }
-    //Testausgabe GH
     testGH.printBasicStats();
 
     //parallele Berechnung der Stats der GH
