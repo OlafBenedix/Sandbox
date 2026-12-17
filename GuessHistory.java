@@ -1,5 +1,6 @@
 import java.time.*;
 import java.time.format.*;
+import java.util.List;
 import java.util.ArrayList;
 
 public class GuessHistory {
@@ -9,6 +10,11 @@ public class GuessHistory {
     //Konstruktoren
     public GuessHistory() {
         playerName = "Test Player 1";
+    }
+
+    public GuessHistory(String playerName, List<SingleGuess> guesses) {
+        this.playerName = playerName;
+        this.guesses = new ArrayList<SingleGuess>(guesses);
     }
 
     public GuessHistory(String playerName) {
@@ -27,6 +33,20 @@ public class GuessHistory {
             LocalDate guessDate = LocalDate.now().minusDays(simpleString.length() - 1 - i);
             guesses.add(new SingleCountryGuess(success, guessDate));
         }
+    }
+
+    //getter
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public ArrayList<SingleGuess> getGuesses() {
+        return guesses;
+    }
+
+    //setter
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
     }
     
     //guesses hinzufügen

@@ -73,8 +73,33 @@ public class CountryStreak {
       }
     }
     testGH.printBasicStats();
+    testGH.printStreakStats();
+    //testGH.printSuccessRateOverTime();
 
     //parallele Berechnung der Stats der GH
+    //1. anlegen partial GH
+
+    GuessHistory GHParallelData1 = new GuessHistory(
+      testGH.getPlayerName(),
+      testGH.getGuesses()
+            .stream()
+            .filter( (x) -> x.getGuessDate().isAfter(LocalDate.of(2026,11,22))
+                         && x.getGuessDate().isBefore(LocalDate.of(2026,11,30)) )
+            .toList() );
+    GHParallelData1.setPlayerName(testGH.getPlayerName() + ", week 1");
+    GHParallelData1.printBasicStats();
+    GHParallelData1.printStreakStats();
+
+    GuessHistory GHParallelData2 = new GuessHistory(
+      testGH.getPlayerName(),
+      testGH.getGuesses()
+            .stream()
+            .filter( (x) -> x.getGuessDate().isAfter(LocalDate.of(2026,11,29))
+                         && x.getGuessDate().isBefore(LocalDate.of(2026,12,7)) )
+            .toList() );
+    GHParallelData2.setPlayerName(testGH.getPlayerName() + ", week 2");
+    GHParallelData2.printBasicStats();
+    GHParallelData2.printStreakStats();
 
   }
 
