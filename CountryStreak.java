@@ -5,6 +5,31 @@ import java.util.stream.DoubleStream;
 import java.util.OptionalDouble;
 import java.nio.file.*;
 
+class FilterStats implements Runnable {
+      GuessHistory gh;
+      LocalDate dateFrom, dateTo;
+
+      FilterStats(GuessHistory gh, LocalDate dateFrom, LocalDate dateTo){
+        this.gh = gh;
+        this.dateFrom = dateFrom;
+        this.dateTo = dateTo;
+      }
+
+      @Override public void run() {
+        GuessHistory ghFiltered = new GuessHistory(
+        "partial stats from " + dateFrom + " to " + dateTo,
+        gh.getGuesses()
+              .stream()
+              .filter( (x) -> x.getGuessDate().isAfter(dateFrom)
+                         && x.getGuessDate().isBefore(dateTo) )
+            .toList() );
+        ghFiltered.printBasicStats();
+        ghFiltered.printStreakStats();
+
+        //try{Thread.sleep(1000);}catch(InterruptedException ex){}
+      }
+    }
+
 public class CountryStreak {
   static String guessesAsDumbString;
   static ArrayList<Double> timeLineSuccessRate = new ArrayList<Double>();
@@ -44,8 +69,7 @@ public class CountryStreak {
   }
 
   public static void extendedFormatAndStats()
-  {//reading guesses incl. date; evaluate stats in parallel
-
+  {
     //read file
     List<String> lines = null;
     try{
@@ -72,35 +96,13 @@ public class CountryStreak {
             testGH.addGuess(jitGuesses.charAt(i) == '*', guessDate);
       }
     }
-    testGH.printBasicStats();
-    testGH.printStreakStats();
-    //testGH.printSuccessRateOverTime();
 
-    //parallele Berechnung der Stats der GH
-    //1. anlegen partial GH
+    //parallel evaluation of weekly stats
+    Thread f1 = new Thread(new FilterStats(testGH, LocalDate.of(2026,11,22), LocalDate.of(2026,11,30)));
+    Thread f2 = new Thread(new FilterStats(testGH, LocalDate.of(2026,11,29), LocalDate.of(2026,12,07)));
 
-    GuessHistory GHParallelData1 = new GuessHistory(
-      testGH.getPlayerName(),
-      testGH.getGuesses()
-            .stream()
-            .filter( (x) -> x.getGuessDate().isAfter(LocalDate.of(2026,11,22))
-                         && x.getGuessDate().isBefore(LocalDate.of(2026,11,30)) )
-            .toList() );
-    GHParallelData1.setPlayerName(testGH.getPlayerName() + ", week 1");
-    GHParallelData1.printBasicStats();
-    GHParallelData1.printStreakStats();
-
-    GuessHistory GHParallelData2 = new GuessHistory(
-      testGH.getPlayerName(),
-      testGH.getGuesses()
-            .stream()
-            .filter( (x) -> x.getGuessDate().isAfter(LocalDate.of(2026,11,29))
-                         && x.getGuessDate().isBefore(LocalDate.of(2026,12,7)) )
-            .toList() );
-    GHParallelData2.setPlayerName(testGH.getPlayerName() + ", week 2");
-    GHParallelData2.printBasicStats();
-    GHParallelData2.printStreakStats();
-
+    f1.start();
+    f2.start();
   }
 
   public static void testGameClass()
