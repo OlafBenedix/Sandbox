@@ -150,13 +150,12 @@ public class GuessHistory {
 
     public void printSuccessRateOverTime() {
       if (guesses.isEmpty()) {
-          IO.println("Guess History is empty");
+          IO.println("Can not print success rate over time, Guess History is empty");
           return;
       }
       String currentGuesses = getCurrentGuessesAsSimpleString();
       IO.print("Your overall success rate is: %.2f%% over %d guesses.%n%n"
-          .formatted(
-                     100*GuessingUtils.successRateOfSimpleString(currentGuesses)
+          .formatted(100*GuessingUtils.successRateOfSimpleString(currentGuesses)
                     ,currentGuesses.length()));
       int choice = 0;
       do {
@@ -189,14 +188,11 @@ public class GuessHistory {
     }
 
     public void peekPreview(int startIndex, int endIndex) {
-      if (startIndex > endIndex)
-          return;
-      if (startIndex < 0 || endIndex > guesses.size() || startIndex >= endIndex) {
+      if (startIndex < 0 || endIndex > guesses.size() || startIndex > endIndex) {
           IO.println("Invalid range for preview.");
           return;
       }
       for (int i = startIndex; i <= endIndex; i++) {
-          //IO.println(guesses.get(i).toString());
           printOneGuessDetailed(i);
       }
     }

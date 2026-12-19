@@ -1,2 +1,4 @@
 @FunctionalInterface
-public interface Accuracy {boolean isAccurate();}
+public interface Accuracy {
+    boolean isAccurate();
+}

@@ -20,4 +20,5 @@ Java "application development" course
 + AWT/Swing
 + database connection
 
-version 0.1 (23.11.2026): basic functioning class hierarchy
+version 0.1 (23.11.2026): basic features in class hierarchy
+version 0.2 (19.12.2026): data structures for advanced features, I/O with CLI and files
