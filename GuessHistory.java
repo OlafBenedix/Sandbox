@@ -1,5 +1,6 @@
 import java.time.*;
 import java.time.format.*;
+import java.util.List;
 import java.util.ArrayList;
 
 public class GuessHistory {
@@ -9,6 +10,11 @@ public class GuessHistory {
     //Konstruktoren
     public GuessHistory() {
         playerName = "Test Player 1";
+    }
+
+    public GuessHistory(String playerName, List<SingleGuess> guesses) {
+        this.playerName = playerName;
+        this.guesses = new ArrayList<SingleGuess>(guesses);
     }
 
     public GuessHistory(String playerName) {
@@ -25,8 +31,22 @@ public class GuessHistory {
         for (int i = 0; i < simpleString.length(); i++) {
             boolean success = ( simpleString.charAt(i) == '*');
             LocalDate guessDate = LocalDate.now().minusDays(simpleString.length() - 1 - i);
-            guesses.add(new SingleGuess(success, guessDate));
+            guesses.add(new SingleCountryGuess(success, guessDate));
         }
+    }
+
+    //getter
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public ArrayList<SingleGuess> getGuesses() {
+        return guesses;
+    }
+
+    //setter
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
     }
     
     //guesses hinzufügen
@@ -35,15 +55,13 @@ public class GuessHistory {
     }
 
     public void addGuess(boolean success, LocalDate guessDate) {
-        SingleGuess guess = new SingleGuess(success, guessDate);
-        guesses.add(guess);
-        //why not guesses.add(new SingleGuess(success, guessDate)); ?
+        guesses.add(new SingleCountryGuess(success, guessDate));
     }
 
     public void addGuessByUserPrompt() {
         IO.println(" --- add a guess ---\n successful? (1,*,y if yes)");      
         String guessInput = IO.readln();
-        SingleGuess g = new SingleGuess(
+        SingleCountryGuess g = new SingleCountryGuess(
             guessInput.contentEquals("*") || guessInput.contentEquals("1") || guessInput.contentEquals("y"),
             LocalDate.now()
             );
@@ -57,9 +75,7 @@ public class GuessHistory {
     }
 
     public void addGuess(boolean success, LocalDate guessDate, GameMode gameMode) {
-        SingleGuess guess = new SingleGuess(success, guessDate, gameMode);
-        guesses.add(guess);
-        //why not guesses.add(new SingleGuess(success, guessDate, gameMode)); ?
+        guesses.add(new SingleCountryGuess(success, guessDate, gameMode));
     }
 
     //Hilfsmethoden (intern?)
@@ -79,7 +95,7 @@ public class GuessHistory {
     }
 
     private LocalDate getEarliestGuessDate() {
-      //treatment of empty list of guesses? return null or throw exception?
+        if (guesses.isEmpty()) return null;
         LocalDate earliestDate = guesses.get(0).getGuessDate();
         for (SingleGuess guess : guesses) {
             if (guess.getGuessDate().isBefore(earliestDate)) {
@@ -90,7 +106,7 @@ public class GuessHistory {
     }
 
     private LocalDate getLatestGuessDate() {
-      //treatment of empty list of guesses? return null or throw exception?
+        if (guesses.isEmpty()) return null;
         LocalDate latestDate = guesses.get(0).getGuessDate();
         for (SingleGuess guess : guesses) {
             if (guess.getGuessDate().isAfter(latestDate)) {
@@ -113,8 +129,9 @@ public class GuessHistory {
       IO.println("-------- Guess History of --------");
       IO.println("Player Name: " + playerName);
       IO.println("guesses made: " + guesses.size());
-      IO.println("guesses from: " + getEarliestGuessDate() + " to " + getLatestGuessDate());
-      //Name, Anzahl Guesses, Datum frühester + letzter Guess, ggf. Anzahl spezialisierter Guesses (Country, timed...)
+      if (getEarliestGuessDate() != null && getLatestGuessDate() != null)
+        IO.println("guesses from: " + getEarliestGuessDate() + " to " + getLatestGuessDate());
+      //ggf. Anzahl spezialisierter Guesses (Country, timed...)
     }
 
     public void printStreakStats() {
@@ -133,13 +150,12 @@ public class GuessHistory {
 
     public void printSuccessRateOverTime() {
       if (guesses.isEmpty()) {
-          IO.println("Guess History is empty");
+          IO.println("Can not print success rate over time, Guess History is empty");
           return;
       }
       String currentGuesses = getCurrentGuessesAsSimpleString();
       IO.print("Your overall success rate is: %.2f%% over %d guesses.%n%n"
-          .formatted(
-                     100*GuessingUtils.successRateOfSimpleString(currentGuesses)
+          .formatted(100*GuessingUtils.successRateOfSimpleString(currentGuesses)
                     ,currentGuesses.length()));
       int choice = 0;
       do {
@@ -172,14 +188,11 @@ public class GuessHistory {
     }
 
     public void peekPreview(int startIndex, int endIndex) {
-      if (startIndex > endIndex)
-          return;
-      if (startIndex < 0 || endIndex > guesses.size() || startIndex >= endIndex) {
+      if (startIndex < 0 || endIndex > guesses.size() || startIndex > endIndex) {
           IO.println("Invalid range for preview.");
           return;
       }
       for (int i = startIndex; i <= endIndex; i++) {
-          //IO.println(guesses.get(i).toString());
           printOneGuessDetailed(i);
       }
     }

@@ -35,3 +35,27 @@ CG; COG; Republik Kongo
 CH; CHE; Schweiz
 CI; CIV; Elfenbeinküste
 CK; COK; Cookinseln
+CL; CHL; Chile
+CM; CMR; Kamerun
+CN; CHN; China
+CO; COL; Kolumbien
+CR; CRI; Costa Rica
+CU; CUB; Kuba
+CV; CPV; Cabo Verde
+CW; CUW; Cura ao
+CY; CYP; Zypern
+CZ; CZE; Tschechien
+DE; DEU; Deutschland
+DJ; DJI; Dschibuti
+DK; DNK; Dänemark
+DM; DMA; Dominica
+DO; DOM; Dominikanische Republik
+DZ; DZA; Algerien
+EC; ECU; Ecuador
+EE; EST; Estland
+EG; EGY; Ägypten
+ER; ERI; Eritrea
+ES; ESP; Spanien
+ET; ETH; Äthiopien
+FI; FIN; Finnland
+FJ; FJI; Fidschi

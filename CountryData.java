@@ -10,29 +10,12 @@ public class CountryData {
     private Set<String> countryNames = new HashSet<>();
     //Map ID3 -> Ländername
     private Map<String, String> ID3ToCountryName = new HashMap<>();
-    
     //Enum Kontinente
     //Map ID3 -> ArrayList(oder nur Array?)<Enum Kontinente> (um transkontinentale Länder zu beschreiben; ein konkreter Kontinent kann später nur an einer konkreten Location hängen)
 
     //Konstruktor CountryData nur leer
     public CountryData() {
         //leer
-    }
-
-    //print methods for testing
-    public void printMapping(int limit) {
-        IO.println("The complete structure contains:");
-        IO.println("ID3 codes: " + ID3Codes.size());
-        IO.println("Country names: " + countryNames.size());
-        IO.println("mapping entries: " + ID3ToCountryName.size());
-        IO.println("Printing "+ limit + " entries for a quick peek:");
-
-        int count = 0;
-        for (var mapping : ID3ToCountryName.entrySet()) {
-            IO.println(mapping.getKey() + " -> " + mapping.getValue());
-            count++;
-            if (count >= limit) break;
-        }
     }
 
     //Hilfsmethoden (privat)
@@ -75,7 +58,6 @@ public class CountryData {
         }
     }
 
-    //befüllen später mit Daten aus Dateien
     public void loadDataFromFile(String filename) {
         if( ! Files.exists(Path.of(filename)) ) {
             IO.println("File not found: " + filename);
@@ -95,5 +77,16 @@ public class CountryData {
             else
                 IO.println("Invalid line format: " + line);
         }
+    }
+
+    //print method for testing
+    public void printMapping(int limit) {
+        IO.println("The complete structure contains:");
+        IO.println("ID3 codes: " + ID3Codes.size());
+        IO.println("Country names: " + countryNames.size());
+        IO.println("mapping entries: " + ID3ToCountryName.size());
+        IO.println("Printing "+ limit + " entries for a quick peek:");
+        ID3ToCountryName.entrySet().stream().limit(limit)
+                        .forEach( x -> IO.println(x.getKey() + " -> " + x.getValue()) );
     }
 }

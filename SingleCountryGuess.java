@@ -10,8 +10,7 @@ public class SingleCountryGuess extends SingleGuess implements Accuracy {
            )
             this.country = country.toUpperCase();
         else
-            {IO.println("irregular country code");
-            this.country = "000";}
+            this.country = "000";
     }
     
     public String getCountry(){
@@ -23,9 +22,19 @@ public class SingleCountryGuess extends SingleGuess implements Accuracy {
         setCountry("");
     }
 
+    public SingleCountryGuess(boolean success, LocalDate guessDate) {
+        super(success, guessDate);
+        setCountry("000");
+    }
+
     public SingleCountryGuess(boolean success, LocalDate guessDate, String country) {
         super(success, guessDate);
         setCountry(country);
+    }
+
+    public SingleCountryGuess(boolean success, LocalDate guessDate, GameMode gameMode) {
+        super(success, guessDate, gameMode);
+        setCountry("000");
     }
 
     public SingleCountryGuess(boolean success, LocalDate guessDate, GameMode gameMode, String country) {

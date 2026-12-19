@@ -1,8 +1,34 @@
 import java.time.*;
+import java.time.format.*;
 import java.util.*;
 import java.util.stream.DoubleStream;
 import java.util.OptionalDouble;
 import java.nio.file.*;
+
+class FilterStats implements Runnable {
+      GuessHistory gh;
+      LocalDate dateFrom, dateTo;
+
+      FilterStats(GuessHistory gh, LocalDate dateFrom, LocalDate dateTo){
+        this.gh = gh;
+        this.dateFrom = dateFrom;
+        this.dateTo = dateTo;
+      }
+
+      @Override public void run() {
+        GuessHistory ghFiltered = new GuessHistory(
+        "partial stats from " + dateFrom + " to " + dateTo,
+        gh.getGuesses()
+              .stream()
+              .filter( (x) -> x.getGuessDate().isAfter(dateFrom)
+                         && x.getGuessDate().isBefore(dateTo) )
+            .toList() );
+        ghFiltered.printBasicStats();
+        ghFiltered.printStreakStats();
+
+        //try{Thread.sleep(1000);}catch(InterruptedException ex){}
+      }
+    }
 
 public class CountryStreak {
   static String guessesAsDumbString;
@@ -12,6 +38,75 @@ public class CountryStreak {
   public static void main(String[] args) {
     int state = 0;
 
+    //Main Menu
+    do
+    {
+      IO.println("1 - simple file operations, 2 - extended format and stats, 3 - test game class, 4 - parallel processing, 5 - misc. small tests, else - end");
+      state = Integer.parseInt(IO.readln().trim());//5 - end; orElse: repeat menu
+      switch (state)
+      {
+        case 1:
+          simpleFileOperations();
+          break;
+        case 2:
+          extendedFormatAndStats();
+          break;
+        case 3:
+          testGameClass();
+          break;
+        case 4:
+          System.out.println(" --- parallel processing ---\n(placeholder, not implemented yet)");
+          break;
+        case 5:
+          testMiscellaneous();
+          break;
+        default: state = 0;
+      }
+    }
+    while (state > 0);
+    System.out.println(" --- bye ---");
+       
+  }
+
+  public static void extendedFormatAndStats()
+  {
+    //read file
+    List<String> lines = null;
+    try{
+      lines = Files.readAllLines(Path.of("DataInput/date_success.txt"));
+    }
+    catch (Exception e) {
+      IO.println(e.getClass());
+    }
+    if (lines == null) {
+      IO.println("nothing to process");
+      return;
+    }
+
+    //build GuessHistory
+    GuessHistory testGH = new GuessHistory("Test Player 2");
+    for (String line:lines) {
+      String[] parts = line.split(":");
+      assert parts.length == 2 : "Line must have 2 parts separated by colon";
+      
+      LocalDate guessDate = LocalDate.parse((parts[0]).trim(), DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+      if (guessDate != null && GuessingUtils.isCompressedGuessString((parts[1]).trim()) ) {
+        String jitGuesses = GuessingUtils.transformCompressedToSimpleString((parts[1]).trim());
+        for (int i = 0; i < jitGuesses.length(); i++)
+            testGH.addGuess(jitGuesses.charAt(i) == '*', guessDate);
+      }
+    }
+
+    //parallel evaluation of weekly stats
+    Thread f1 = new Thread(new FilterStats(testGH, LocalDate.of(2026,11,22), LocalDate.of(2026,11,30)));
+    Thread f2 = new Thread(new FilterStats(testGH, LocalDate.of(2026,11,29), LocalDate.of(2026,12,07)));
+
+    f1.start();
+    f2.start();
+  }
+
+  public static void testGameClass()
+  {
     // testing newly developed Game Class
     Game<SingleGuess> testGame = new Game<>("Test Player 1", GameMode.NO_MOVE, 5);
     IO.println(testGame.getShortGameInfo());
@@ -50,20 +145,25 @@ public class CountryStreak {
               .count();
     IO.println("count of accurate guesses in testGame: " + tv2);
 
-      var tv3 = testGame
+    var tv3 = testGame
               .getGuesses()
               .stream()
               .filter(g -> g.isAccurate())
               .toList();
     IO.println("accurate guesses: " + tv3);
 
-      var tv4 = testGame
+    var tv4 = testGame
               .getGuesses()
               .stream()
               .filter(g -> g.isAccurate())
               .map(g -> g.getSuccess())
               .toList();
     IO.println("accurate guesses, also successful?: " + tv4);
+  }
+
+  public static void simpleFileOperations()
+  {
+    int state = 0;
 
     //read input from file
     List<String> lines = null;
@@ -83,6 +183,7 @@ public class CountryStreak {
     if (lines != null && lines.size() > 0 && GuessingUtils.isCompressedGuessString(lines.get(0)))
       guessesAsDumbString = GuessingUtils.transformCompressedToSimpleString(lines.get(0));
     IO.println("transformed first line from file: " + guessesAsDumbString);
+
     GuessHistory testGH = new GuessHistory("Test Player 1", guessesAsDumbString);
     testGH.printBasicStats();
     //testGH.peekPreview(4,6);
@@ -110,46 +211,48 @@ public class CountryStreak {
       }
     }
     while (state > 0);
-    System.out.println(" --- bye ---");   
+    System.out.println(" --- bye ---");
   }
-/*
-    //Test Data for currently developed features
+
+  public static void testMiscellaneous()
+  {
+    //Test Data for development of GuessHistory class
     GuessHistory testGH = new GuessHistory();
-    testGH.addGuess(new SingleGuess(true, LocalDate.now(), GameMode.NMPZ));
+    testGH.addGuess(new SingleCountryGuess(true, LocalDate.now(), GameMode.NMPZ));
     testGH.addGuess(new SingleScoredGuess(false, LocalDate.now().minusDays(2), 3421, 567.0));
-    testGH.addGuess(new SingleGuess());
+    testGH.addGuess(new SingleCountryGuess());
     testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(1), GameMode.MOVING, 45.3, 60.0));
-    testGH.addGuess(new SingleGuess(false, LocalDate.now().minusDays(3), GameMode.TURBO));
+    testGH.addGuess(new SingleCountryGuess(false, LocalDate.now().minusDays(3), GameMode.TURBO));
     testGH.addGuess(new SingleTimedGuess(true, LocalDate.now().minusDays(7), GameMode.MOVING, 60.0, 60.0));
     testGH.addGuess(new SingleCountryGuess(true, LocalDate.now().minusDays(4), "RWA"));
     testGH.printBasicStats();
     IO.println("---------------");
-    testGH.peekPreview(0, 6);
-*/
+    testGH.peekPreview(0, 2);
+    //end of GuessHistory testing
  
-/*   //sanitize Input Data
+   //sanitize Input Data
+    guessesAsDumbString = "10?*10***1?";
     if (GuessingUtils.isDumbString(guessesAsDumbString))
       guessesAsDumbString = GuessingUtils.standardizeDumbString(guessesAsDumbString);
-*/
-/*
+
     //testing Location record
     Location testLoc = new Location(45.123, -93.456, "USA", "NA");
     IO.println("test location: " + testLoc);
-*/
-/*
-    //testing the currently developed CountryData class
+    //end of Location testing
+
+    //testing during development of CountryData class
     CountryData testCD = new CountryData();
     testCD.loadDataFromFile("DataInput/ggcountries.txt");
     IO.println("loaded country data from file, first 10 entries:");
     testCD.printMapping(5);
-*/
-/*
-    //testing for achievement
+    //end of CountryData testing
+
+    //testing during development of Achievement record
     Achievement testAchievement = null;
-    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 10)
+    if(GuessingUtils.getGuessingStatsFromSimpleString(StatType.LONGEST, guessesAsDumbString) >= 4)
     {
       try{
-        testAchievement = new Achievement("the GW classic", "Test Player 1", 4, LocalDate.now(), "guessing the correct country 10 times in a row");
+        testAchievement = new Achievement("the GW classic", "Test Player 1", 4, LocalDate.now(), "guessing the correct country 4 times in a row");
       }
       catch (IllegalArgumentException e) {
         IO.println("Achievement could not be registered: " + e.getMessage());
@@ -161,6 +264,7 @@ public class CountryStreak {
         //in this case, we can deal further with the achievement, e.g. store it somewhere etc...
     else
         IO.println("No achievement unlocked yet.");
-    //end of achievement testing
-*/
+    //end of Achievement testing
+  }
+
 }
