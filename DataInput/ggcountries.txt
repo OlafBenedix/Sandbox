@@ -16,7 +16,7 @@ BB; BRB; Barbados
 BD; BAD; Bangladesch
 BE; BEL; Belgien
 BF; BFA; Burkina Faso
-BG; BGR ;Bulgarien
+BG; BUL; Bulgarien
 BH; BHR; Bahrain
 BI; BDI; Burundi
 BJ; BEN; Benin
@@ -59,149 +59,149 @@ ES; ESP; Spanien
 ET; ETH; Äthiopien
 FI; FIN; Finnland
 FJ; FJI; Fidschi
-FM FSM Mikronesien
-FO FRO Färöer
-FR FRA Frankreich
-GA GAB Gabun
-GB GBR Vereinigtes Königreich
-GD GRD Grenada
-GE GEO Georgien
-GG GGY Guernsey
-GH GHA Ghana
-GI GIB Gibraltar
-GL GRL Grönland
-GM GMB Gambia
-GN GIN Guinea
-GQ GNQ Äquatorialguinea
-GR GRE Griechenland
-GT GTM Guatemala
-GW GNB Guinea-Bissau
-GY GUY Guyana
-HK HKG Hongkong
-HN HND Honduras
-HR HRV Kroatien
-HT HTI Haiti
-HU HUN Ungarn
-ID INA Indonesien
-IE IRL Irland
-IL ISR Israel
-IM IMN Isle of Man
-IN IND Indien
-IQ IRQ Irak
-IR IRN Iran
-IS ISL Island
-IT ITA Italien
-JE JEY Jersey
-JM JAM Jamaika
-JO JOR Jordanien
-JP JPN Japan
-KE KEN Kenia
-KG KGZ Kirgisistan
-KH CAM Kambodscha
-KI KIR Kiribati
-KM COM Komoren
-KN KNA St. Kitts und Nevis
-KP PRK Nordkorea
-KR KOR Südkorea
-KW KWT Kuwait
-KZ KAZ Kasachstan
-LA LAO Laos
-LB LBN Libanon
-LC LCA St. Lucia
-LI LIE Liechtenstein
-LK LKA Sri Lanka
-LR LBR Liberia
-LS LSO Lesotho
-LT LTU Litauen
-LU LUX Luxemburg
-LV LVA Lettland
-LY LBY Libyen
-MA MAR Marokko
-MC MCO Monaco
-MD MDA Republik Moldau
-ME MNE Montenegro
-MG MDG Madagaskar
-MH MHL Marshallinseln
-MK MKD Nordmazedonien
-ML MLI Mali
-MM MMR Myanmar
-MN MNG Mongolei
-MO MAC Sonderverwaltungsregion Macau
-MR MRT Mauretanien
-MT MLT Malta
-MU MUS Mauritius
-MV MDV Malediven
-MW MWI Malawi
-MX MEX Mexiko
-MY MAS Malaysia
-MZ MOZ Mosambik
-NA NAM Namibia
-NE NER Niger
-NG NIG Nigeria
-NI NIC Nicaragua
-NL NED Niederlande
-NO NOR Norwegen
-NP NEP Nepal
-NR NRU Nauru
-NU NIU Niue
-NZ NZL Neuseeland
-OM OMA Oman
-PA PAN Panama
-PE PER Peru
-PG PNG Papua-Neuguinea
-PH PHI Philippinen
-PK PAK Pakistan
-PL POL Polen
-PR PRI Puerto Rico
-PT POR Portugal
-PW PLW Palau
-PY PAR Paraguay
-QA QAT Katar
-RO ROU Rumänien
-RS SRB Serbien
-RU RUS Russland
-RW RWA Ruanda
-SA SAU Saudi-Arabien
-SB SLB Salomonen
-SC SYC Seychellen
-SD SDN Sudan
-SE SWE Schweden
-SG SGP Singapur
-SI SVN Slowenien
-SK SVK Slowakei
-SL SLE Sierra Leone
-SM SMR San Marino
-SN SEN Senegal
-SO SOM Somalia
-SR SUR Suriname
-SS SSD Südsudan
-ST STP Sao Tome und Principe
-SV SLV El Salvador
-SY SYR Syrien
-SZ SWZ Eswatini
-TD TCD Tschad
-TG TGO Togo
-TH THA Thailand
-TJ TJK Tadschikistan
-TL TLS Timor-Leste
-TM TKM Turkmenistan
-TN TUN Tunesien
-TO TON Tonga
-TR TUR Türkei
-TT TTO Trinidad und Tobago
-TV TUV Tuvalu
-TW TWN Taiwan
-TZ TZA Tansania
-UA UKR Ukraine
-UG UGA Uganda
-US USA Vereinigte Staaten
-UY URU Uruguay
-UZ UZB Usbekistan
-VA VAT Vatikanstadt
-VC VCT St. Vincent und die Grenadinen
-VE VEN Venezuela
-VN VIE Vietnam
-VU VUT Vanuatu
-WS WSM Samoa
-YE YEM Jemen
-ZA ZAF Südafrika
+FM; FSM; Mikronesien
+FO; FRO; Färöer
+FR; FRA; Frankreich
+GA; GAB; Gabun
+GB; GBR; Vereinigtes Königreich
+GD; GRD; Grenada
+GE; GEO; Georgien
+GG; GGY; Guernsey
+GH; GHA; Ghana
+GI; GIB; Gibraltar
+GL; GRL; Grönland
+GM; GMB; Gambia
+GN; GIN; Guinea
+GQ; GNQ; Äquatorialguinea
+GR; GRE; Griechenland
+GT; GTM; Guatemala
+GW; GNB; Guinea-Bissau
+GY; GUY; Guyana
+HK; HKG; Hongkong
+HN; HND; Honduras
+HR; HRV; Kroatien
+HT; HTI; Haiti
+HU; HUN; Ungarn
+ID; INA; Indonesien
+IE; IRL; Irland
+IL; ISR; Israel
+IM; IMN; Isle of Man
+IN; IND; Indien
+IQ; IRQ; Irak
+IR; IRN; Iran
+IS; ISL; Island
+IT; ITA; Italien
+JE; JEY; Jersey
+JM; JAM; Jamaika
+JO; JOR; Jordanien
+JP; JPN; Japan
+KE; KEN; Kenia
+KG; KGZ; Kirgisistan
+KH; CAM; Kambodscha
+KI; KIR; Kiribati
+KM; COM; Komoren
+KN; KNA; St. Kitts und Nevis
+KP; PRK; Nordkorea
+KR; KOR; Südkorea
+KW; KWT; Kuwait
+KZ; KAZ; Kasachstan
+LA; LAO; Laos
+LB; LBN; Libanon
+LC; LCA; St. Lucia
+LI; LIE; Liechtenstein
+LK; LKA; Sri Lanka
+LR; LBR; Liberia
+LS; LSO; Lesotho
+LT; LTU; Litauen
+LU; LUX; Luxemburg
+LV; LVA; Lettland
+LY; LBY; Libyen
+MA; MAR; Marokko
+MC; MCO; Monaco
+MD; MDA; Republik Moldau
+ME; MNE; Montenegro
+MG; MDG; Madagaskar
+MH; MHL; Marshallinseln
+MK; MKD; Nordmazedonien
+ML; MLI; Mali
+MM; MMR; Myanmar
+MN; MNG; Mongolei
+MO; MAC; Sonderverwaltungsregion Macau
+MR; MRT; Mauretanien
+MT; MLT; Malta
+MU; MUS; Mauritius
+MV; MDV; Malediven
+MW; MWI; Malawi
+MX; MEX; Mexiko
+MY; MAS; Malaysia
+MZ; MOZ; Mosambik
+NA; NAM; Namibia
+NE; NER; Niger
+NG; NIG; Nigeria
+NI; NIC; Nicaragua
+NL; NED; Niederlande
+NO; NOR; Norwegen
+NP; NEP; Nepal
+NR; NRU; Nauru
+NU; NIU; Niue
+NZ; NZL; Neuseeland
+OM; OMA; Oman
+PA; PAN; Panama
+PE; PER; Peru
+PG; PNG; Papua-Neuguinea
+PH; PHI; Philippinen
+PK; PAK; Pakistan
+PL; POL; Polen
+PR; PRI; Puerto Rico
+PT; POR; Portugal
+PW; PLW; Palau
+PY; PAR; Paraguay
+QA; QAT; Katar
+RO; ROU; Rumänien
+RS; SRB; Serbien
+RU; RUS; Russland
+RW; RWA; Ruanda
+SA; SAU; Saudi-Arabien
+SB; SLB; Salomonen
+SC; SYC; Seychellen
+SD; SDN; Sudan
+SE; SWE; Schweden
+SG; SGP; Singapur
+SI; SVN; Slowenien
+SK; SVK; Slowakei
+SL; SLE; Sierra Leone
+SM; SMR; San Marino
+SN; SEN; Senegal
+SO; SOM; Somalia
+SR; SUR; Suriname
+SS; SSD; Südsudan
+ST; STP; Sao Tome und Principe
+SV; SLV; El Salvador
+SY; SYR; Syrien
+SZ; SWZ; Eswatini
+TD; TCD; Tschad
+TG; TGO; Togo
+TH; THA; Thailand
+TJ; TJK; Tadschikistan
+TL; TLS; Timor-Leste
+TM; TKM; Turkmenistan
+TN; TUN; Tunesien
+TO; TON; Tonga
+TR; TUR; Türkei
+TT; TTO; Trinidad und Tobago
+TV; TUV; Tuvalu
+TW; TWN; Taiwan
+TZ; TZA; Tansania
+UA; UKR; Ukraine
+UG; UGA; Uganda
+US; USA; Vereinigte Staaten
+UY; URU; Uruguay
+UZ; UZB; Usbekistan
+VA; VAT; Vatikanstadt
+VC; VCT; St. Vincent und die Grenadinen
+VE; VEN; Venezuela
+VN; VIE; Vietnam
+VU; VUT; Vanuatu
+WS; WSM; Samoa
+YE; YEM; Jemen
+ZA; ZAF; Südafrika
