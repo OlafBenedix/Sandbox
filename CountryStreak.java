@@ -2,7 +2,6 @@ import java.time.*;
 import java.time.format.*;
 import java.util.*;
 import java.util.stream.DoubleStream;
-import java.util.OptionalDouble;
 import java.nio.file.*;
 
 class FilterStats implements Runnable {
@@ -41,7 +40,7 @@ public class CountryStreak {
     //Main Menu
     do
     {
-      IO.println("1 - simple file operations, 2 - extended format and stats, 3 - test game class, 4 - parallel processing, 5 - misc. small tests, else - end");
+      IO.println("1 - simple file operations, 2 - misc. OOP tests, 3 - test game class, 4 - extended format and parallel processing, 5 - start a simple GUI, else - end");
       state = Integer.parseInt(IO.readln().trim());//5 - end; orElse: repeat menu
       switch (state)
       {
@@ -49,16 +48,16 @@ public class CountryStreak {
           simpleFileOperations();
           break;
         case 2:
-          extendedFormatAndStats();
+          testMiscellaneous();
           break;
         case 3:
           testGameClass();
           break;
         case 4:
-          System.out.println(" --- parallel processing ---\n(placeholder, not implemented yet)");
+          extendedFormatAndStats();
           break;
         case 5:
-          testMiscellaneous();
+          System.out.println(" --- Simple GUI ---\n(placeholder, not implemented yet)");
           break;
         default: state = 0;
       }
