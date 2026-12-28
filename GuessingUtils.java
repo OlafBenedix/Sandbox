@@ -1,20 +1,6 @@
 import java.util.regex.*;
 import java.util.ArrayList;
 
-enum StatType {
-  MEDIAN,
-  MEAN,
-  LONGEST,
-  CURRENT
-}
-
-enum GameMode {
-  MOVING,
-  NO_MOVE,
-  NMPZ,
-  TURBO,
-  UNKNOWN
-}
 
 public class GuessingUtils {
 
