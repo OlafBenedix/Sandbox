@@ -70,7 +70,7 @@ public class CountryStreak {
     IO.println(" --- Simple GUI ---\n(in development)");
 
     var simpleGui = new SimpleGui();
-    simpleGui.showStaticFrame("first Frame without any functionality");
+    simpleGui.showSingleFrame("first Frame without any functionality");
 
   }
 
