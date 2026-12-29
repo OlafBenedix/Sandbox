@@ -1,7 +1,6 @@
 import java.time.*;
 import java.time.format.*;
 import java.util.*;
-import java.util.stream.DoubleStream;
 import java.nio.file.*;
 
 class FilterStats implements Runnable {
@@ -63,8 +62,7 @@ public class CountryStreak {
       }
     }
     while (state > 0 && state < 5);
-    System.out.println(" --- bye ---");
-       
+    System.out.println(" --- bye ---"); 
   }
 
   public static void devSimpleGui()
