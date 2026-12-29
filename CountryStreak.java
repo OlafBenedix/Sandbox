@@ -71,7 +71,6 @@ public class CountryStreak {
 
     var simpleGui = new SimpleGui();
     simpleGui.showSingleFrame("first Frame without any functionality");
-
   }
 
   public static void extendedFormatAndStats()

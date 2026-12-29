@@ -11,6 +11,7 @@ public class SimpleGui {
     private JLabel fileTextFieldLabel;
     private JLabel outputLabel;
     private JButton readButton;
+    private SimpleGuiDialog enterGuessDialog;
 
     public void showSingleFrame(String titleText) {
 
@@ -52,6 +53,10 @@ public class SimpleGui {
             }
             else
                 outputLabel.setText("file " + fileName + " does NOT exist!");
+            if (enterGuessDialog.showDialog())
+                IO.println("ready to add guess");
+            else
+                IO.println("guess would not be registered");
         });
         mainFrame.add(readButton);
 
@@ -59,13 +64,50 @@ public class SimpleGui {
         outputLabel = new JLabel();
         mainFrame.add(outputLabel);
 
+        //add Dialog which is a child element of this frame
+        enterGuessDialog = new SimpleGuiDialog(mainFrame);
+
         mainFrame.setVisible(true);
 
-        //CountryStreak.testMiscellaneous();//shouldbe invoked by pushing button
+        //CountryStreak.testMiscellaneous();//could be invoked by pushing button etc.
     }
 
-    // private void fileTextFieldMouseClicked(MouseEvent e) {
+    class SimpleGuiDialog extends JDialog{
 
+        private boolean leaveStatus;
 
-    // }
+        private JPanel rootPanel;
+        private JLabel inputLabel1;
+        private JButton registerGuessButton;
+        private JButton abortButton;
+
+        SimpleGuiDialog(Frame parent) {
+            super(parent, true);
+            setSize(200, 100);
+            setLocationRelativeTo(parent);
+            initializeComponents();
+        }
+
+        private void initializeComponents() {
+            inputLabel1 = new JLabel();
+            inputLabel1.setText("register a recent Guess");
+            registerGuessButton = new JButton("Register");
+            registerGuessButton.addActionListener(e -> {leaveStatus = true; dispose();});
+            abortButton = new JButton("Abort");
+            abortButton.addActionListener(e -> {leaveStatus = false; dispose();});
+
+            rootPanel = new JPanel(new BorderLayout());
+            rootPanel.add(inputLabel1, BorderLayout.NORTH);
+            rootPanel.add(registerGuessButton, BorderLayout.WEST);
+            rootPanel.add(abortButton, BorderLayout.EAST);
+            setContentPane(rootPanel);
+        }
+
+        private boolean showDialog() {
+            leaveStatus = false;
+            setVisible(true);
+            return leaveStatus;
+        }
+    }
+    
 }
