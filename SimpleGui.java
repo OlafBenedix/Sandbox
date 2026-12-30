@@ -2,6 +2,9 @@ import java.awt.*;
 import java.awt.event.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import javax.swing.*;
 
@@ -10,6 +13,7 @@ public class SimpleGui {
     private JTextField fileTextField;
     private JLabel fileTextFieldLabel;
     private JLabel outputLabel;
+    private JTextArea outputTextArea;
     private JButton readButton;
     private SimpleGuiDialog enterGuessDialog;
 
@@ -18,7 +22,7 @@ public class SimpleGui {
         //frame: basic properties
         mainFrame = new JFrame(titleText);
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        mainFrame.setSize(500, 300);
+        mainFrame.setSize(400, 300);
         mainFrame.setLocation(500, 300);
         mainFrame.setLayout(new FlowLayout());
 
@@ -48,8 +52,7 @@ public class SimpleGui {
             if (Files.exists(Path.of(fileName))) {
                 readButton.setEnabled(false);
                 readButton.setBackground(Color.GREEN);
-                outputLabel.setText("file " + fileName + " exists.");
-                fileTextField.setText("");
+                showStatsFromFile(fileName);
             }
             else
                 outputLabel.setText("file " + fileName + " does NOT exist!");
@@ -64,12 +67,48 @@ public class SimpleGui {
         outputLabel = new JLabel();
         mainFrame.add(outputLabel);
 
+        //text area to display stats from file
+        outputTextArea = new JTextArea(3, 20);
+        outputTextArea.setText("Statistics for GuessHistory");
+        outputTextArea.setEditable(false);
+        //outputTextArea.setVisible(false);
+        mainFrame.add(outputTextArea);
+
         //add Dialog which is a child element of this frame
         enterGuessDialog = new SimpleGuiDialog(mainFrame);
 
         mainFrame.setVisible(true);
 
         //CountryStreak.testMiscellaneous();//could be invoked by pushing button etc.
+    }
+
+    void showStatsFromFile(String file) {
+        outputLabel.setText("file " + file + " exists.");
+        fileTextField.setText("");
+
+        //build GuessHistory 
+        java.util.List<String> lines = null;
+        try{
+            lines = Files.readAllLines(Path.of(file));
+        }
+        catch (Exception e) {
+            IO.println(e.getClass());
+        }
+
+        GuessHistory testGH = new GuessHistory("Test Player 2");
+        for (String line:lines) {
+            String[] parts = line.split(":");
+            assert parts.length == 2 : "Line must have 2 parts separated by colon";
+            LocalDate guessDate = LocalDate.parse((parts[0]).trim(), DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+            if (guessDate != null && GuessingUtils.isCompressedGuessString((parts[1]).trim()) ) {
+                String jitGuesses = GuessingUtils.transformCompressedToSimpleString((parts[1]).trim());
+                for (int i = 0; i < jitGuesses.length(); i++)
+                    testGH.addGuess(jitGuesses.charAt(i) == '*', guessDate);
+            }
+        }
+
+        outputTextArea.setText(testGH.getBasicStatsAsString());
+
     }
 
     class SimpleGuiDialog extends JDialog{

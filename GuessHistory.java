@@ -134,6 +134,20 @@ public class GuessHistory {
       //ggf. Anzahl spezialisierter Guesses (Country, timed...)
     }
 
+    public String getBasicStatsAsString() {
+        String statsString = "-------- Guess History of --------"
+            + "\nPlayer Name: " + playerName
+            + "\nguesses made: " + guesses.size();
+        if (getEarliestGuessDate() != null && getLatestGuessDate() != null)
+        {
+            statsString +="\nat %.2f%% success rate".formatted(100*GuessingUtils.successRateOfSimpleString(getCurrentGuessesAsSimpleString()))
+                        + "\nguesses from: " + getEarliestGuessDate()
+                        + " to " + getLatestGuessDate();
+        }
+        return statsString;
+      //ggf. Anzahl spezialisierter Guesses (Country, timed...)
+    }
+
     public void printStreakStats() {
       if (guesses.isEmpty()) {
           IO.println("Guess History is empty");
