@@ -1,7 +1,6 @@
 import java.time.*;
 import java.time.format.*;
 import java.util.*;
-import java.util.stream.DoubleStream;
 import java.nio.file.*;
 
 class FilterStats implements Runnable {
@@ -57,14 +56,21 @@ public class CountryStreak {
           extendedFormatAndStats();
           break;
         case 5:
-          System.out.println(" --- Simple GUI ---\n(placeholder, not implemented yet)");
+          devSimpleGui();
           break;
         default: state = 0;
       }
     }
-    while (state > 0);
-    System.out.println(" --- bye ---");
-       
+    while (state > 0 && state < 5);
+    System.out.println(" --- bye ---"); 
+  }
+
+  public static void devSimpleGui()
+  {
+    IO.println(" --- Simple GUI ---\n(in development)");
+
+    var simpleGui = new SimpleGui();
+    simpleGui.showSingleFrame("first Frame without any functionality");
   }
 
   public static void extendedFormatAndStats()
