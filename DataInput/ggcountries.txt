@@ -25,7 +25,7 @@ BO; BOL; Bolivien
 BR; BRA; Brasilien
 BS; BHS; Bahamas
 BT; BTN; Bhutan
-BW; BWA; Botsuana
+BW; BOT; Botsuana
 BY; BLR; Belarus
 BZ; BLZ; Belize
 CA; CAN; Kanada
@@ -79,7 +79,7 @@ GW; GNB; Guinea-Bissau
 GY; GUY; Guyana
 HK; HKG; Hongkong
 HN; HND; Honduras
-HR; HRV; Kroatien
+HR; CRO; Kroatien
 HT; HTI; Haiti
 HU; HUN; Ungarn
 ID; INA; Indonesien
@@ -178,7 +178,7 @@ SS; SSD; Südsudan
 ST; STP; Sao Tome und Principe
 SV; SLV; El Salvador
 SY; SYR; Syrien
-SZ; SWZ; Eswatini
+SZ; ESW; Eswatini
 TD; TCD; Tschad
 TG; TGO; Togo
 TH; THA; Thailand
@@ -204,4 +204,4 @@ VN; VIE; Vietnam
 VU; VUT; Vanuatu
 WS; WSM; Samoa
 YE; YEM; Jemen
-ZA; ZAF; Südafrika
+ZA; RSA; Südafrika
