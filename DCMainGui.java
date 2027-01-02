@@ -10,9 +10,11 @@ public class DCMainGui extends javax.swing.JFrame{
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTextField jTextField1;
@@ -41,8 +43,10 @@ public class DCMainGui extends javax.swing.JFrame{
         jButton1 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextPane1 = new javax.swing.JTextPane();
+        jLabel3 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
+        jPanel4 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Main GG Data Center");
@@ -54,6 +58,11 @@ public class DCMainGui extends javax.swing.JFrame{
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setText("DataInput/");
 
+        jTextField1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTextField1MouseClicked(evt);
+            }
+        });
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         jButton1.setForeground(javax.swing.UIManager.getDefaults().getColor("Button.disabledText"));
@@ -61,7 +70,12 @@ public class DCMainGui extends javax.swing.JFrame{
         jButton1.setEnabled(false);
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
+        jTextPane1.setEditable(false);
+        jTextPane1.setBackground(new java.awt.Color(242, 242, 242));
+        jTextPane1.setDragEnabled(true);
         jScrollPane1.setViewportView(jTextPane1);
+
+        jLabel3.setText(" ");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -69,16 +83,20 @@ public class DCMainGui extends javax.swing.JFrame{
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane1))
-                .addContainerGap(206, Short.MAX_VALUE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 200, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -90,9 +108,11 @@ public class DCMainGui extends javax.swing.JFrame{
                     .addComponent(jLabel2)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel3)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1)
-                .addGap(180, 180, 180))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 174, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         jTabbedPane1.addTab("Load", jPanel1);
@@ -108,7 +128,7 @@ public class DCMainGui extends javax.swing.JFrame{
             .addGap(0, 282, Short.MAX_VALUE)
         );
 
-        jTabbedPane1.addTab("Browse", jPanel2);
+        jTabbedPane1.addTab("Details", jPanel2);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -121,7 +141,20 @@ public class DCMainGui extends javax.swing.JFrame{
             .addGap(0, 282, Short.MAX_VALUE)
         );
 
-        jTabbedPane1.addTab("Add", jPanel3);
+        jTabbedPane1.addTab("Browse", jPanel3);
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 474, Short.MAX_VALUE)
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 282, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Add", jPanel4);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -137,8 +170,10 @@ public class DCMainGui extends javax.swing.JFrame{
         pack();
     }
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
-        // TODO add your handling code here:
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+        jButton1.setEnabled(false);
+        GGDataCenter.guessHistory.setPlayerName("GuiTestUser");
+        GGDataCenter.poke();
     }                                        
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {
@@ -147,17 +182,28 @@ public class DCMainGui extends javax.swing.JFrame{
         if (Files.exists(Path.of(fileName))) {
             jButton1.setEnabled(true);
             jButton1.setForeground(Color.BLACK);
-            jTextPane1.setForeground(Color.GREEN);
-            jTextPane1.setText("file exists, ready to load");
+            jLabel3.setForeground(new java.awt.Color(0, 204, 0));
+            jLabel3.setText("file exists, ready to load");
         }
         else {
             jButton1.setEnabled(false);
-            jTextPane1.setForeground(Color.RED);
-            jTextPane1.setText("file " + fileName + " could not be found");
+            jLabel3.setForeground(Color.RED);
+            jLabel3.setText("file " + fileName + " not found");
         }
+    }
+
+    private void jTextField1MouseClicked(java.awt.event.MouseEvent evt) {
+            jButton1.setEnabled(false);
+            jTextField1.setText("");
+            jLabel3.setText(" ");
     }  
 }
 
-//TODO morgen: Funktionalität textpane1 über Label lösen,
-//  pane kann wiederverwendet werden zum Anzeigen Überblick nach Laden der Datei
-// pane 1 hintergrundfarbe; nicht editierbar; nicht sichtbar solange keine Datei geladen
+
+
+//TODO next steps: Button1 Action:
+// Datei laden und versuchen zu parsen
+// ggf. Fehlermeldung des Parsers in TextPane1 ausgeben
+// sonst_ GuessHistory füllen
+// Statistiken Übersicht in Pane1 anzeigen
+// später: Struktur für Details-Tab anlegen
